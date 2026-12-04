@@ -65,10 +65,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
-      <div className={reduceMotion ? 'reduce-motion min-h-screen' : 'min-h-screen'}>
+      <div className={reduceMotion ? 'reduce-motion flex min-h-screen flex-col bg-[#F6FBF8]' : 'flex min-h-screen flex-col bg-[#F6FBF8]'}>
         <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
-        <main>
+        <main className="flex-1">
           <HeroSection
             onExploreWorlds={() => scrollToSection('worlds')}
             onStartQuiz={() => scrollToSection('quiz')}
@@ -76,18 +76,18 @@ export default function App() {
           />
 
           {/* Section 2: Meet Riya, Dr. Root & Living Earth (matches www.clidemy.com order) */}
-          <WaveDivider fillColor="#EEF8F2" className="bg-[#F6FBF8]" />
+          <WaveDivider fillColor="#EEF8F2" variant="hill" className="bg-[#E6F7EC]" />
           <CharactersSection
             onStartLearning={() => scrollToSection('worlds')}
             onExploreShorts={() => scrollToSection('stories')}
           />
 
           {/* Section 3: Explore the Miniature Worlds of CliDemy */}
-          <WaveDivider fillColor="#F6FBF8" className="bg-[#EEF8F2]" />
+          <WaveDivider fillColor="#F6FBF8" variant="double" className="bg-[#EEF8F2]" />
           <LearningWorldsSection onSelectWorldShorts={handleSelectWorldShorts} />
 
           {/* Section 4: Shorts Universe */}
-          <WaveDivider fillColor="#FFFFFF" className="bg-[#F6FBF8]" />
+          <WaveDivider fillColor="#F8FBFF" variant="hill" className="bg-[#F6FBF8]" />
           <StoriesSection
             selectedWorldFilter={selectedWorldFilter}
             onChangeFilter={setSelectedWorldFilter}
@@ -95,14 +95,12 @@ export default function App() {
           />
 
           {/* Section 5: 30-Second Climate Quiz */}
-          <WaveDivider fillColor="#EDF8F1" className="bg-white" />
+          <WaveDivider fillColor="#EDF8F1" variant="double" className="bg-[#F8FBFF]" />
           <ClimateQuizSection />
         </main>
 
         {/* Section 6: Ready to Take Real Climate Action? & CliDemy Footer */}
         <MissionFooter
-          reduceMotion={reduceMotion}
-          onToggleReduceMotion={() => setReduceMotion((prev) => !prev)}
           onNavigate={scrollToSection}
           onSelectRealmFilter={(worldId) => {
             setSelectedWorldFilter(worldId);

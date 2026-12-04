@@ -1,9 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, Compass, Play } from 'lucide-react';
+import { ArrowRight, Play, Smile } from 'lucide-react';
 import { ASSETS, RIYA_MESSAGES } from '../data/clidemyData';
 import { LivingEarth } from './LivingEarth';
-import { AnimatedButterfly, SparkleStar, WaveDivider } from './StorybookDecorations';
+import { AnimatedButterfly, SparkleStar } from './StorybookDecorations';
 
 interface HeroSectionProps {
   onExploreWorlds: () => void;
@@ -59,9 +59,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="pointer-events-none absolute inset-0 z-0"
       >
         {meadowLoaded ? (
-          <img
+            <img
             src={ASSETS.heroMeadow}
             alt=""
+            decoding="async"
+            fetchPriority="high"
             referrerPolicy="no-referrer"
             onError={() => setMeadowLoaded(false)}
             className="h-[112%] w-full object-cover object-center opacity-95"
@@ -69,9 +71,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         ) : (
           <div className="h-full w-full bg-gradient-to-b from-sky-200 via-emerald-100 to-emerald-200" />
         )}
-        {/* Measured sunlit readability scrim on left for crystal-clear WCAG AA typography */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F7FCF9]/94 via-[#F7FCF9]/76 to-[#F7FCF9]/22 lg:via-[#F7FCF9]/62 lg:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#F6FBF8] via-transparent to-sky-100/30" />
+        {/* Measured sunlit readability scrim on left for crystal-clear WCAG AA typography while letting the meadow shine */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F7FCF9]/88 via-[#F7FCF9]/58 to-[#F7FCF9]/10 lg:via-[#F7FCF9]/46 lg:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#E6F7EC] via-transparent to-sky-100/20" />
       </motion.div>
 
       {/* === LIVING SKY LAYER (Sun, Slowly Drifting Clouds, Sparkles) === */}
@@ -165,19 +167,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* === MAIN HERO CONTENT STAGE === */}
       <motion.div
         style={{ y: foregroundY }}
-        className="relative z-20 mx-auto max-w-7xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20 lg:pb-24"
+        className="relative z-20 mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8 lg:pt-16 lg:pb-24"
       >
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Playful Staggered Headline & Spring CTAs */}
           <div className="lg:col-span-6">
-            <motion.p
+            <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-4 text-sm font-semibold tracking-wide text-emerald-800"
+              className="mb-5 inline-flex items-center rounded-full bg-white/88 px-3.5 py-1.5 text-xs font-bold tracking-wide text-emerald-900 shadow-xs ring-1 ring-emerald-900/10 backdrop-blur-xs"
             >
-              CliDemy · The Climate Academy for Children Ages 6–12
-            </motion.p>
+              <span>Climate Academy</span>
+            </motion.div>
 
             <h1 className="font-display text-[clamp(2.35rem,4.6vw,3.95rem)] font-extrabold leading-[1.07] tracking-tight text-[#0F2419]">
               {HEADLINE_LINES.map((line, lineIdx) => (
@@ -223,7 +225,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 transition={{ type: 'spring', stiffness: 420, damping: 20 }}
                 className="group inline-flex cursor-pointer items-center gap-2.5 rounded-2xl bg-emerald-600 px-7 py-3.5 text-base font-bold text-white shadow-[0_12px_24px_-8px_rgba(22,163,74,0.55)] transition-shadow hover:bg-emerald-700 hover:shadow-[0_16px_30px_-8px_rgba(22,163,74,0.62)] whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
               >
-                <Compass className="h-5 w-5" />
+                <Smile className="h-5 w-5" />
                 <span>Meet Riya</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </motion.button>
@@ -241,23 +243,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </motion.button>
             </motion.div>
 
-            {/* Quiet Unboxed Discovery Metadata */}
+            {/* Parent-Friendly Clarity & Quick Discovery Strip */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.62 }}
-              className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-emerald-950/75"
+              className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-xs font-semibold text-emerald-950/80 sm:text-sm"
             >
-              <span>3 Miniature Worlds</span>
-              <span aria-hidden="true">·</span>
-              <span>15 Realm Episodes</span>
-              <span aria-hidden="true">·</span>
+              <span className="rounded-full bg-white/75 px-3 py-1 ring-1 ring-emerald-900/10">
+                Ages 6–12 · Kid-Safe &amp; Ad-Free
+              </span>
+              <span className="rounded-full bg-white/75 px-3 py-1 ring-1 ring-emerald-900/10">
+                3 Worlds · 15 Episodes
+              </span>
               <button
                 type="button"
                 onClick={onStartQuiz}
-                className="cursor-pointer underline decoration-emerald-600/40 underline-offset-4 transition-colors hover:text-emerald-900"
+                className="cursor-pointer rounded-full bg-sky-50/90 px-3 py-1 text-sky-900 ring-1 ring-sky-900/10 transition-colors hover:bg-sky-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
               >
-                30-Second Quiz
+                Try 30-Second Quiz →
               </button>
             </motion.div>
           </div>
@@ -265,12 +269,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Right Column: Living Planet Earth + Riya Storybook Companions */}
           <div className="relative flex flex-col items-center justify-center pt-6 lg:col-span-6 lg:pt-2">
             <div className="relative flex w-full max-w-[540px] items-end justify-center gap-3 sm:gap-5">
-              {/* Riya Character Card — Gently Bouncing & Interactive */}
+              {/* Riya Character Portrait — Cardless Storybook Arch & Interactive */}
               <motion.div
                 initial={{ opacity: 0, y: 28, scale: 0.92 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ type: 'spring', stiffness: 200, damping: 20, delay: 0.25 }}
-                className="relative z-10 w-[44%] max-w-[228px] shrink-0"
+                className="relative z-10 flex w-[43%] max-w-[224px] shrink-0 flex-col items-center"
               >
                 {/* Riya Speech Bubble on Click */}
                 <AnimatePresence mode="wait">
@@ -281,7 +285,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.92 }}
                       transition={{ type: 'spring', stiffness: 360, damping: 24 }}
-                      className="pointer-events-none absolute -top-16 left-0 z-30 w-56 rounded-2xl bg-white/96 px-3.5 py-2.5 text-xs font-semibold leading-snug text-emerald-950 shadow-lg ring-2 ring-emerald-200"
+                      className="pointer-events-none absolute -top-14 left-1/2 z-30 w-48 -translate-x-1/2 rounded-2xl bg-white/96 px-3.5 py-2.5 text-center text-xs font-semibold leading-snug text-emerald-950 shadow-lg ring-2 ring-emerald-200 sm:left-0 sm:w-56 sm:translate-x-0 sm:text-left"
                     >
                       {RIYA_MESSAGES[riyaTipIndex]}
                     </motion.div>
@@ -302,28 +306,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       ? { duration: 0.72, ease: 'easeInOut' }
                       : { duration: 5.2, repeat: Infinity, ease: 'easeInOut' }
                   }
-                  whileHover={{ scale: 1.04, y: -8 }}
+                  whileHover={{ scale: 1.05, y: -8 }}
                   whileTap={{ scale: 0.96 }}
-                  className="group relative block w-full cursor-pointer overflow-hidden rounded-[2rem] border-4 border-white/90 bg-gradient-to-b from-sky-100 to-emerald-100 shadow-[0_22px_40px_-14px_rgba(15,36,25,0.28)] focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
+                  className="group relative block w-full cursor-pointer bg-transparent p-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 rounded-3xl"
                 >
                   {riyaLoaded ? (
                     <img
-                      src={ASSETS.riya}
+                      src={ASSETS.riyaCutout}
                       alt="Riya, CliDemy's friendly climate explorer guide waving hello"
+                      decoding="async"
+                      fetchPriority="high"
                       referrerPolicy="no-referrer"
                       onError={() => setRiyaLoaded(false)}
-                      className="aspect-[3/4] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
+                      className="h-auto w-full object-contain drop-shadow-[0_22px_26px_rgba(15,36,25,0.28)] transition-transform duration-300 group-hover:scale-[1.04]"
                     />
                   ) : (
-                    <div className="flex aspect-[3/4] items-center justify-center bg-emerald-100 p-4 text-center font-display text-lg font-bold text-emerald-900">
+                    <div className="flex aspect-[3/4] items-center justify-center rounded-3xl bg-emerald-100 p-4 text-center font-display text-lg font-bold text-emerald-900">
                       Riya · Climate Guide
                     </div>
                   )}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-emerald-950/80 via-emerald-950/35 to-transparent px-3.5 pt-8 pb-3 text-left">
-                    <p className="font-display text-base font-bold text-white">Riya</p>
-                    <p className="text-xs font-medium text-emerald-100">Tap to say hi</p>
-                  </div>
                 </motion.button>
+                <span className="-mt-4 -translate-x-3 relative z-20 w-[86%] max-w-[205px] rounded-full bg-white/95 px-5 py-2 text-center text-xs font-bold text-emerald-900 shadow-md ring-1 ring-emerald-900/10 sm:text-sm">
+                  Riya · Tap to say hi!
+                </span>
               </motion.div>
 
               {/* Signature Living Planet Earth Companion Floating Beside Riya */}
@@ -351,7 +356,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* === SWAYING FOREGROUND WILDFLOWERS & PLANTS === */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative z-20 mx-auto -mt-12 flex max-w-7xl items-end justify-between px-6 sm:px-10"
+        className="pointer-events-none relative z-20 mx-auto -mt-10 hidden max-w-7xl items-end justify-between px-6 sm:flex sm:px-10"
       >
         {/* Left Swaying Meadow Flowers */}
         <div className="flex items-end gap-3">
@@ -408,9 +413,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </svg>
         </div>
       </div>
-
-      {/* Soft Organic Wave Transition into Worlds Section */}
-      <WaveDivider fillColor="#F6FBF8" className="relative z-20 -mt-3" />
     </section>
   );
 };

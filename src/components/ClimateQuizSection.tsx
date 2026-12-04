@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, CheckCircle2, Clock, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock, RotateCcw, Star, Trophy, XCircle } from 'lucide-react';
 import { QUIZ_QUESTIONS } from '../data/clidemyData';
 import { EarthExpression, LivingEarth } from './LivingEarth';
 
@@ -78,7 +78,7 @@ export const ClimateQuizSection: React.FC = () => {
   return (
     <section
       id="quiz"
-      className="relative overflow-hidden bg-gradient-to-b from-[#EDF8F1] via-[#E9F7FA] to-[#F6FBF8] py-20 sm:py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-[#EDF8F1] via-[#E9F7FA] to-[#F6FBF8] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -89,7 +89,7 @@ export const ClimateQuizSection: React.FC = () => {
           className="grid grid-cols-1 items-center gap-10 rounded-[2.25rem] border border-sky-900/10 bg-white/92 p-6 shadow-[0_20px_50px_-24px_rgba(14,116,144,0.22)] backdrop-blur-sm sm:p-10 lg:grid-cols-12"
         >
           {/* Left Stage: Living Earth Cheering Companion */}
-          <div className="flex flex-col items-center justify-center pt-10 text-center lg:col-span-4 lg:pt-8">
+          <div className="flex flex-col items-center justify-center pt-14 text-center sm:pt-10 lg:col-span-4 lg:pt-8">
             <LivingEarth
               size="lg"
               pose={phase === 'finished' ? 'celebrating' : 'cheering'}
@@ -106,7 +106,7 @@ export const ClimateQuizSection: React.FC = () => {
           <div className="lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
-                <p className="text-xs font-semibold text-emerald-700">
+                <p className="inline-flex items-center gap-2 rounded-full bg-emerald-100/80 px-3 py-1 text-xs font-bold text-emerald-800">
                   CliDemy Quick Challenge · 4 Bite-Sized Questions
                 </p>
                 <h2 className="mt-0.5 font-display text-2xl font-extrabold text-[#0F2419] sm:text-3xl">
@@ -143,8 +143,23 @@ export const ClimateQuizSection: React.FC = () => {
                 >
                   <p className="max-w-xl text-base leading-relaxed text-slate-600">
                     Test what you discovered across Microbes Forest, Solar City, and EV Street!
-                    Beat the 30-second clock and earn your Planet Explorer cheer from Living Earth.
+                    Beat the 30-second clock and earn your Planet Explorer badge from Living Earth.
                   </p>
+
+                  <div className="mt-5 grid max-w-lg grid-cols-3 gap-2.5 text-center">
+                    <div className="rounded-2xl bg-emerald-50/90 px-3 py-2.5 ring-1 ring-emerald-900/8">
+                      <p className="font-mono text-base font-bold text-emerald-800">4</p>
+                      <p className="text-[11px] font-semibold text-slate-600">Fun Questions</p>
+                    </div>
+                    <div className="rounded-2xl bg-sky-50/90 px-3 py-2.5 ring-1 ring-sky-900/8">
+                      <p className="font-mono text-base font-bold text-sky-800">30s</p>
+                      <p className="text-[11px] font-semibold text-slate-600">Quick Clock</p>
+                    </div>
+                    <div className="rounded-2xl bg-amber-50/90 px-3 py-2.5 ring-1 ring-amber-900/8">
+                      <p className="font-mono text-base font-bold text-amber-800">★</p>
+                      <p className="text-[11px] font-semibold text-slate-600">Explorer Badge</p>
+                    </div>
+                  </div>
 
                   <div className="mt-6 flex flex-wrap items-center gap-4">
                     <motion.button
@@ -276,15 +291,43 @@ export const ClimateQuizSection: React.FC = () => {
                   transition={{ type: 'spring', stiffness: 260, damping: 22 }}
                   className="pt-6"
                 >
-                  <div className="flex items-center gap-3 text-emerald-800">
-                    <Trophy className="h-7 w-7 text-amber-500" />
-                    <h3 className="font-display text-2xl font-extrabold text-[#0F2419]">
-                      Score:{' '}
-                      <span className="font-mono tabular-nums text-emerald-700">
-                        {score}/{QUIZ_QUESTIONS.length}
-                      </span>{' '}
-                      Correct!
-                    </h3>
+                  <div className="flex flex-wrap items-center gap-3 text-emerald-800">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 ring-1 ring-amber-300/70">
+                      <Trophy className="h-6 w-6 text-amber-600" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold tracking-wide text-amber-700 uppercase">
+                        {score === QUIZ_QUESTIONS.length
+                          ? 'Gold Planet Explorer'
+                          : score >= 2
+                            ? 'Silver Climate Explorer'
+                            : 'Curious Climate Explorer'}
+                      </p>
+                      <h3 className="font-display text-2xl font-extrabold text-[#0F2419]">
+                        Score:{' '}
+                        <span className="font-mono tabular-nums text-emerald-700">
+                          {score}/{QUIZ_QUESTIONS.length}
+                        </span>{' '}
+                        Correct!
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 flex items-center gap-1.5" aria-label={`Earned ${score} out of ${QUIZ_QUESTIONS.length} stars`}>
+                    {QUIZ_QUESTIONS.map((q, idx) => (
+                      <motion.div
+                        key={q.id}
+                        initial={{ scale: 0, rotate: -30 }}
+                        animate={{ scale: 1, rotate: 0 }}
+                        transition={{ type: 'spring', stiffness: 320, damping: 16, delay: idx * 0.08 }}
+                      >
+                        <Star
+                          className={`h-5 w-5 ${
+                            idx < score ? 'fill-amber-400 text-amber-500' : 'text-slate-200'
+                          }`}
+                        />
+                      </motion.div>
+                    ))}
                   </div>
 
                   <p className="mt-2 max-w-xl text-base leading-relaxed text-slate-600">

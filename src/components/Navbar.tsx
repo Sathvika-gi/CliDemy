@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
+import { ASSETS } from '../data/clidemyData';
 
 interface NavbarProps {
   activeSection: string;
@@ -18,6 +19,15 @@ const NAV_LINKS = [
 export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen]);
+
   const handleLinkClick = (id: string) => {
     setMobileOpen(false);
     onNavigate(id);
@@ -26,16 +36,20 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
   return (
     <header className="sticky top-0 z-50 border-b border-emerald-900/8 bg-[#F6FBF8]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+        {/* Zone 1: Brand Logo */}
         <a
           href="#hero"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('hero');
           }}
-          className="font-display text-2xl font-extrabold tracking-tight text-emerald-900 whitespace-nowrap shrink-0 transition-transform duration-150 hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded-md"
+          className="inline-flex items-center shrink-0 transition-transform duration-150 hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded-md"
         >
-          Cli<span className="text-sky-600">Demy</span>
+          <img
+            src={ASSETS.logo}
+            alt="CliDemy — The Climate Academy"
+            className="h-10 w-auto object-contain"
+          />
         </a>
 
         {/* Zone 2: Clean single-line navigation links mirroring www.clidemy.com */}

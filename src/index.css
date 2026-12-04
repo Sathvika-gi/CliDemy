@@ -9,8 +9,9 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f6fbf8;
+    background-color: #0f291e;
     color: #0f2419;
+    overscroll-behavior-y: none;
   }
 
   h1, h2, h3, h4 {

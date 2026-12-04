@@ -5,11 +5,12 @@ import { motion } from 'motion/react';
 export const WaveDivider: React.FC<{
   fillColor: string;
   flip?: boolean;
+  variant?: 'hill' | 'double';
   className?: string;
-}> = ({ fillColor, flip = false, className = '' }) => (
+}> = ({ fillColor, flip = false, variant = 'hill', className = '' }) => (
   <div
     aria-hidden="true"
-    className={`pointer-events-none w-full overflow-hidden leading-none ${flip ? 'rotate-180' : ''} ${className}`}
+    className={`pointer-events-none -my-px w-full overflow-hidden leading-none ${flip ? 'rotate-180' : ''} ${className}`}
   >
     <svg
       viewBox="0 0 1440 72"
@@ -17,7 +18,11 @@ export const WaveDivider: React.FC<{
       className="block h-10 w-full sm:h-14"
     >
       <path
-        d="M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,40 L1440,72 L0,72 Z"
+        d={
+          variant === 'double'
+            ? 'M0,42 C180,10 360,68 540,34 C720,0 900,66 1080,32 C1260,4 1360,48 1440,36 L1440,72 L0,72 Z'
+            : 'M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,40 L1440,72 L0,72 Z'
+        }
         fill={fillColor}
       />
     </svg>
@@ -65,8 +70,8 @@ export const AdventurePathTrail: React.FC<{ label?: string }> = ({
   const steps = [0, 1, 2, 3, 4, 5];
 
   return (
-    <div className="mx-auto flex max-w-2xl items-center justify-center gap-4 py-2 text-sm font-medium text-emerald-900/75">
-      <div aria-hidden="true" className="hidden items-center gap-3 sm:flex">
+    <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-3 py-2 text-center text-xs font-semibold text-emerald-900/75 sm:gap-4 sm:text-sm">
+      <div aria-hidden="true" className="flex items-center gap-2 sm:gap-3">
         {steps.map((step) => (
           <motion.svg
             key={step}
@@ -78,6 +83,7 @@ export const AdventurePathTrail: React.FC<{ label?: string }> = ({
             whileInView={{ opacity: 0.85, scale: 1 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ delay: step * 0.12, duration: 0.45 }}
+            className={step > 3 ? 'hidden sm:block' : ''}
             style={{ transform: `translateY(${step % 2 === 0 ? -3 : 3}px)` }}
           >
             <ellipse cx="6" cy="7" rx="4.2" ry="2.8" fill="#16A34A" opacity="0.55" />

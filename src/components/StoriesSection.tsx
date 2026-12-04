@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowDown, ArrowUp, Pause, Play, Sparkles, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, Pause, Play, X } from 'lucide-react';
 import { ClimateShort, SHORTS_UNIVERSE, WorldId } from '../data/clidemyData';
 
 interface StoriesSectionProps {
@@ -8,6 +8,12 @@ interface StoriesSectionProps {
   onChangeFilter: (filter: WorldId | 'all') => void;
   onJumpToQuiz: () => void;
 }
+
+const WORLD_ACCENT_BAR: Record<WorldId, string> = {
+  microbes: 'bg-emerald-500',
+  solar: 'bg-amber-400',
+  ev: 'bg-sky-500',
+};
 
 const FILTER_TABS: { id: WorldId | 'all'; label: string }[] = [
   { id: 'all', label: 'All Shorts' },
@@ -62,8 +68,17 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
     return () => window.clearInterval(timer);
   }, [activeShort, isPlaying]);
 
+  useEffect(() => {
+    if (!activeShort) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveShortIdx(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeShort]);
+
   return (
-    <section id="stories" className="relative bg-white py-20 sm:py-24">
+    <section id="stories" className="relative bg-[#F8FBFF] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Authentic www.clidemy.com Shorts Universe Header */}
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
@@ -74,7 +89,7 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-xl"
           >
-            <p className="text-sm font-semibold text-sky-700">
+            <p className="inline-flex items-center gap-2 rounded-full bg-sky-100/80 px-3.5 py-1 text-xs font-bold tracking-wide text-sky-900">
               60 Seconds or Less · Bite-Sized Climate Revelations
             </p>
             <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#0F2419] sm:text-4xl">
@@ -134,25 +149,27 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                 layout
                 type="button"
                 onClick={() => openShort(idx)}
-                initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
-                viewport={{ once: true, amount: 0.15 }}
                 transition={{
                   type: 'spring',
-                  stiffness: 200,
+                  stiffness: 220,
                   damping: 22,
-                  delay: (idx % 4) * 0.06,
+                  delay: (idx % 4) * 0.05,
                 }}
                 whileHover={{ y: -6 }}
                 whileTap={{ scale: 0.97 }}
-                className="group flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-slate-200/85 bg-[#FAFDFB] text-left shadow-[0_10px_28px_-16px_rgba(15,36,25,0.12)] transition-shadow hover:shadow-[0_20px_40px_-16px_rgba(15,36,25,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                className="group flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-slate-200/85 bg-white text-left shadow-[0_10px_28px_-16px_rgba(15,36,25,0.12)] transition-shadow hover:shadow-[0_20px_40px_-16px_rgba(15,36,25,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
               >
+                <div className={`h-1.5 w-full ${WORLD_ACCENT_BAR[short.worldId]}`} />
                 {/* Thumbnail with Hover Zoom & Gently Pulsing Play Button */}
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-emerald-900">
                   <img
                     src={short.thumbnail}
                     alt={short.title}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]"
                   />
@@ -185,6 +202,17 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
             ))}
           </AnimatePresence>
         </motion.div>
+
+        <div className="mt-10 flex justify-center">
+          <button
+            type="button"
+            onClick={onJumpToQuiz}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-emerald-900/12 bg-emerald-50/80 px-5 py-2.5 text-sm font-bold text-emerald-900 transition-colors hover:bg-emerald-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+          >
+            <span>Ready to test what you learned? Take the 30-Second Quiz</span>
+            <ArrowRight className="h-4 w-4 text-emerald-600" />
+          </button>
+        </div>
       </div>
 
       {/* Fullscreen Swipeable / Prev-Next Shorts Viewer Modal */}
@@ -323,7 +351,6 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                   }}
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-emerald-950 hover:bg-emerald-400 whitespace-nowrap"
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
                   <span>30s Quiz</span>
                 </button>
               </div>

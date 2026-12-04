@@ -1,8 +1,11 @@
 export type WorldId = 'microbes' | 'solar' | 'ev';
 
 export const ASSETS = {
+  logo: '/src/assets/images/clidemy-logo.png',
+  logoIcon: '/src/assets/images/clidemy-icon.png',
   heroMeadow: '/src/assets/images/hero_storybook_meadow_1796363135477.jpg',
   riya: '/src/assets/images/character_riya_guide_1796363137994.jpg',
+  riyaCutout: '/src/assets/images/character_riya_cutout.png',
   drRoot: '/src/assets/images/character_dr_root_1796363137382.jpg',
   microbesForest: '/src/assets/images/world_microbes_forest_1796363139211.jpg',
   solarCity: '/src/assets/images/world_solar_city_1796363138610.jpg',

@@ -1,8 +1,26 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Play, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Play, X } from 'lucide-react';
 import { BIOME_WORLDS, BiomeWorld, RealmEpisode, WorldId } from '../data/clidemyData';
 import { AdventurePathTrail, SparkleStar } from './StorybookDecorations';
+
+const BIOME_CARD_STYLES: Record<WorldId, { border: string; boostedRing: string; pillBg: string }> = {
+  microbes: {
+    border: 'border-emerald-900/12',
+    boostedRing: 'ring-2 ring-emerald-400/80 shadow-[0_22px_50px_-14px_rgba(16,185,129,0.32)]',
+    pillBg: 'bg-emerald-100 text-emerald-800',
+  },
+  solar: {
+    border: 'border-amber-900/12',
+    boostedRing: 'ring-2 ring-amber-400/85 shadow-[0_22px_50px_-14px_rgba(245,158,11,0.32)]',
+    pillBg: 'bg-amber-100 text-amber-900',
+  },
+  ev: {
+    border: 'border-sky-900/12',
+    boostedRing: 'ring-2 ring-sky-400/85 shadow-[0_22px_50px_-14px_rgba(14,165,233,0.32)]',
+    pillBg: 'bg-sky-100 text-sky-900',
+  },
+};
 
 interface LearningWorldsSectionProps {
   onSelectWorldShorts: (worldId: WorldId) => void;
@@ -272,6 +290,15 @@ export const LearningWorldsSection: React.FC<LearningWorldsSectionProps> = ({
   const [selectedEpisode, setSelectedEpisode] = useState<RealmEpisode | null>(null);
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
+  useEffect(() => {
+    if (!activeModalWorld) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveModalWorld(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeModalWorld]);
+
   const toggleBoost = (id: WorldId) => {
     setBoostedWorlds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
@@ -282,7 +309,7 @@ export const LearningWorldsSection: React.FC<LearningWorldsSectionProps> = ({
   };
 
   return (
-    <section id="worlds" className="relative bg-[#F6FBF8] py-20 sm:py-24">
+    <section id="worlds" className="relative bg-[#F6FBF8] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Authentic www.clidemy.com Miniature Worlds Header */}
         <motion.div
@@ -292,8 +319,8 @@ export const LearningWorldsSection: React.FC<LearningWorldsSectionProps> = ({
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto max-w-2xl text-center"
         >
-          <p className="text-sm font-semibold text-emerald-800">
-            Clidemy Miniature Map · 3 Living Biomes · 15 Episodes
+          <p className="inline-flex items-center gap-2 rounded-full bg-emerald-100/75 px-3.5 py-1 text-xs font-bold tracking-wide text-emerald-900">
+            CliDemy Miniature Map · 3 Living Biomes · 15 Episodes
           </p>
           <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#0F2419] sm:text-4xl">
             Explore the Miniature Worlds of CliDemy
@@ -313,6 +340,7 @@ export const LearningWorldsSection: React.FC<LearningWorldsSectionProps> = ({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {BIOME_WORLDS.map((world, index) => {
             const isBoosted = boostedWorlds[world.id];
+            const theme = BIOME_CARD_STYLES[world.id];
             return (
               <motion.article
                 key={world.id}
@@ -330,7 +358,11 @@ export const LearningWorldsSection: React.FC<LearningWorldsSectionProps> = ({
                   rotate: index === 0 ? -0.6 : index === 2 ? 0.6 : 0,
                   transition: { type: 'spring', stiffness: 320, damping: 20 },
                 }}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-emerald-950/10 bg-white shadow-[0_14px_34px_-16px_rgba(15,36,25,0.14)] transition-shadow hover:shadow-[0_24px_48px_-18px_rgba(15,36,25,0.22)]"
+                className={`group flex flex-col overflow-hidden rounded-3xl border bg-white transition-all ${theme.border} ${
+                  isBoosted
+                    ? theme.boostedRing
+                    : 'shadow-[0_14px_34px_-16px_rgba(15,36,25,0.14)] hover:shadow-[0_24px_48px_-18px_rgba(15,36,25,0.22)]'
+                }`}
               >
                 {/* Animated Illustrated World Stage */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-emerald-100">
@@ -338,6 +370,8 @@ export const LearningWorldsSection: React.FC<LearningWorldsSectionProps> = ({
                     <img
                       src={world.image}
                       alt={`${world.name} animated biome world`}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() => setBrokenImages((prev) => ({ ...prev, [world.id]: true }))}
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
@@ -366,7 +400,6 @@ export const LearningWorldsSection: React.FC<LearningWorldsSectionProps> = ({
                         : 'bg-white/94 text-slate-900 hover:bg-white'
                     }`}
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
                     <span>{isBoosted ? world.interactiveBoostedLabel : world.interactiveActionLabel}</span>
                   </motion.button>
                 </div>
@@ -380,16 +413,21 @@ export const LearningWorldsSection: React.FC<LearningWorldsSectionProps> = ({
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{world.description}</p>
 
                   {/* Authentic CliDemy Episodes Preview List */}
-                  <div className="mt-4 space-y-1.5 border-t border-slate-100 pt-4">
-                    {world.episodes.slice(0, 3).map((ep) => (
+                  <div className="mt-4 space-y-2 border-t border-slate-100 pt-4">
+                    {world.episodes.slice(0, 3).map((ep, epIdx) => (
                       <button
                         key={ep.code}
                         type="button"
                         onClick={() => openRealm(world, ep)}
-                        className="group/ep flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-semibold text-slate-700 transition-colors hover:bg-emerald-50/90 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                        className="group/ep flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl bg-slate-50/80 px-2.5 py-2 text-left text-xs font-semibold text-slate-700 transition-colors hover:bg-emerald-50/90 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                       >
-                        <span className="truncate">
-                          <span className="font-mono text-emerald-700">{ep.code}</span> — {ep.title}
+                        <span className="flex min-w-0 items-center gap-2">
+                          <span
+                            className={`inline-flex shrink-0 items-center rounded-md px-1.5 py-0.5 font-mono text-[11px] font-bold ${theme.pillBg}`}
+                          >
+                            Ep {epIdx + 1}
+                          </span>
+                          <span className="truncate">{ep.title}</span>
                         </span>
                         <Play className="h-3.5 w-3.5 shrink-0 text-emerald-600 transition-transform group-hover/ep:translate-x-0.5" />
                       </button>
@@ -397,14 +435,14 @@ export const LearningWorldsSection: React.FC<LearningWorldsSectionProps> = ({
                   </div>
 
                   {/* Card Footer Action */}
-                  <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                  <div className="mt-auto pt-5">
                     <motion.button
                       type="button"
                       onClick={() => openRealm(world)}
-                      whileHover={{ scale: 1.03 }}
-                      whileTap={{ scale: 0.96 }}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.97 }}
                       transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-                      className={`group/cta inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${world.accentBg} hover:opacity-95`}
+                      className={`group/cta inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${world.accentBg} hover:opacity-95`}
                     >
                       <span>Watch All {world.episodes.length} Episodes</span>
                       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
@@ -499,7 +537,6 @@ export const LearningWorldsSection: React.FC<LearningWorldsSectionProps> = ({
                     whileTap={{ scale: 0.95 }}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 whitespace-nowrap shrink-0"
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
                     <span>
                       {boostedWorlds[activeModalWorld.id]
                         ? activeModalWorld.interactiveBoostedLabel
