@@ -1,0 +1,8 @@
+{
+  "name": "CliDemy — The Climate Academy for Young Explorers",
+  "description": "Explore climate science through magical animated worlds with Riya, Dr. Root, and Living Planet Earth. Discover Microbes Forest, Solar City, EV Street, and 30-second climate challenges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f6fbf8;
+    color: #0f2419;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* --- Storybook GPU-accelerated compositor animations --- */
+
+@keyframes cloud-drift-slow {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+  }
+  100% {
+    transform: translate3d(112%, 0, 0);
+  }
+}
+
+@keyframes sun-rays-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sun-glow-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.96;
+  }
+}
+
+@keyframes sway-organic {
+  0%, 100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes leaf-glide {
+  0% {
+    transform: translate3d(0, -8px, 0) rotate(-10deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(36px, 28px, 0) rotate(18deg);
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(78px, 64px, 0) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    transform: scale(0.45) rotate(0deg);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1.1) rotate(35deg);
+    opacity: 1;
+  }
+}
+
+@keyframes earth-continents-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes earth-clouds-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes firefly-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.35;
+  }
+  33% {
+    transform: translate3d(12px, -16px, 0) scale(1.2);
+    opacity: 1;
+  }
+  66% {
+    transform: translate3d(-10px, -8px, 0) scale(0.95);
+    opacity: 0.7;
+  }
+}
+
+@keyframes panel-shimmer {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.65;
+  }
+  70% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(230%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes window-blink {
+  0%, 42%, 100% {
+    opacity: 0.25;
+  }
+  50%, 88% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes ev-cruise {
+  0% {
+    transform: translate3d(-18%, 0, 0);
+  }
+  100% {
+    transform: translate3d(118%, 0, 0);
+  }
+}
+
+@keyframes wheel-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes charge-pulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes butterfly-wing {
+  0%, 100% {
+    transform: scaleX(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(0.35) rotate(-8deg);
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(10px, -44px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes wiggle-arrow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(5px, 0, 0);
+  }
+}
+
+@keyframes energy-dash {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.anim-cloud-slow {
+  animation: cloud-drift-slow 46s linear infinite;
+}
+.anim-cloud-medium {
+  animation: cloud-drift-slow 34s linear infinite;
+}
+.anim-sun-spin {
+  animation: sun-rays-spin 36s linear infinite;
+}
+.anim-sun-glow {
+  animation: sun-glow-pulse 4.5s ease-in-out infinite;
+}
+.anim-sway {
+  transform-origin: bottom center;
+  animation: sway-organic 4.4s ease-in-out infinite;
+}
+.anim-leaf-glide {
+  animation: leaf-glide 8.5s ease-in-out infinite;
+}
+.anim-sparkle {
+  animation: sparkle-twinkle 3.2s ease-in-out infinite;
+}
+.anim-earth-continents {
+  animation: earth-continents-scroll 26s linear infinite;
+}
+.anim-earth-clouds {
+  animation: earth-clouds-scroll 19s linear infinite;
+}
+.anim-firefly {
+  animation: firefly-float 5.2s ease-in-out infinite;
+}
+.anim-panel-shimmer {
+  animation: panel-shimmer 4.8s ease-in-out infinite;
+}
+.anim-window-blink {
+  animation: window-blink 5.5s ease-in-out infinite;
+}
+.anim-ev-cruise {
+  animation: ev-cruise 11s linear infinite;
+}
+.anim-wheel-rotate {
+  transform-origin: center;
+  animation: wheel-rotate 1.4s linear infinite;
+}
+.anim-charge-pulse {
+  animation: charge-pulse 2.2s ease-in-out infinite;
+}
+.anim-butterfly-wing {
+  transform-origin: center;
+  animation: butterfly-wing 0.36s ease-in-out infinite;
+}
+.anim-bubble-rise {
+  animation: bubble-rise 6.5s ease-in-out infinite;
+}
+.anim-wiggle-arrow {
+  animation: wiggle-arrow 1.8s ease-in-out infinite;
+}
+.anim-energy-dash {
+  stroke-dasharray: 6 6;
+  animation: energy-dash 1.8s linear infinite;
+}
+
+/* Reduced motion support (OS preference + user toggle) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
