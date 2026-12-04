@@ -57,7 +57,7 @@ export const MissionFooter: React.FC<MissionFooterProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.55 }}
-              className="lg:col-span-8"
+              className="text-center lg:col-span-8 lg:text-left"
             >
               <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-xs font-bold text-emerald-900 ring-1 ring-emerald-900/10">
                 <img src={ASSETS.logoIcon} alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
@@ -66,7 +66,7 @@ export const MissionFooter: React.FC<MissionFooterProps> = ({
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#0F2419] sm:text-4xl">
                 Ready to Take Real Climate Action?
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700">
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-700 lg:mx-0">
                 CliDemy is on a mission to bring climate education, skilling, and action to 1
                 billion people by 2030 and 3 billion by 2035 through engaging stories, accessible
                 data, and empowering knowledge.
@@ -76,7 +76,7 @@ export const MissionFooter: React.FC<MissionFooterProps> = ({
                 For Parents &amp; Educators · Kid-Safe · 100% Ad-Free · Ages 6–12 · Real Climate Science
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <motion.button
                   type="button"
                   onClick={() => onNavigate('worlds')}

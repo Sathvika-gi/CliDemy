@@ -104,12 +104,12 @@ export const ClimateQuizSection: React.FC = () => {
 
           {/* Right Stage: Interactive 30-Second Challenge Deck */}
           <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="flex flex-col items-center justify-between gap-3 border-b border-slate-100 pb-4 text-center sm:flex-row sm:text-left">
               <div>
-                <p className="inline-flex items-center gap-2 rounded-full bg-emerald-100/80 px-3 py-1 text-xs font-bold text-emerald-800">
+                <p className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-100/80 px-3.5 py-1.5 text-center text-xs font-bold text-emerald-800 sm:justify-start sm:text-left">
                   CliDemy Quick Challenge · 4 Bite-Sized Questions
                 </p>
-                <h2 className="mt-0.5 font-display text-2xl font-extrabold text-[#0F2419] sm:text-3xl">
+                <h2 className="mt-2.5 font-display text-2xl font-extrabold text-[#0F2419] sm:text-3xl">
                   The 30-Second Climate Quiz
                 </h2>
               </div>
@@ -139,14 +139,14 @@ export const ClimateQuizSection: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.25 }}
-                  className="pt-6"
+                  className="pt-6 text-center sm:text-left"
                 >
-                  <p className="max-w-xl text-base leading-relaxed text-slate-600">
+                  <p className="mx-auto max-w-xl text-base leading-relaxed text-slate-600 sm:mx-0">
                     Test what you discovered across Microbes Forest, Solar City, and EV Street!
                     Beat the 30-second clock and earn your Planet Explorer badge from Living Earth.
                   </p>
 
-                  <div className="mt-5 grid max-w-lg grid-cols-3 gap-2.5 text-center">
+                  <div className="mx-auto mt-5 grid max-w-lg grid-cols-3 gap-2.5 text-center sm:mx-0">
                     <div className="rounded-2xl bg-emerald-50/90 px-3 py-2.5 ring-1 ring-emerald-900/8">
                       <p className="font-mono text-base font-bold text-emerald-800">4</p>
                       <p className="text-[11px] font-semibold text-slate-600">Fun Questions</p>
@@ -161,7 +161,7 @@ export const ClimateQuizSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:justify-start">
                     <motion.button
                       type="button"
                       onClick={startQuiz}

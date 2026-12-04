@@ -4,20 +4,20 @@ import { ArrowRight, Play, X } from 'lucide-react';
 import { BIOME_WORLDS, BiomeWorld, RealmEpisode, WorldId } from '../data/clidemyData';
 import { AdventurePathTrail, SparkleStar } from './StorybookDecorations';
 
-const BIOME_CARD_STYLES: Record<WorldId, { border: string; boostedRing: string; pillBg: string }> = {
+const BIOME_CARD_STYLES: Record<WorldId, { border: string; boostedShadow: string; pillBg: string }> = {
   microbes: {
-    border: 'border-emerald-900/12',
-    boostedRing: 'ring-2 ring-emerald-400/80 shadow-[0_22px_50px_-14px_rgba(16,185,129,0.32)]',
+    border: 'border-emerald-950/10',
+    boostedShadow: 'shadow-[0_24px_52px_-16px_rgba(16,185,129,0.28)]',
     pillBg: 'bg-emerald-100 text-emerald-800',
   },
   solar: {
-    border: 'border-amber-900/12',
-    boostedRing: 'ring-2 ring-amber-400/85 shadow-[0_22px_50px_-14px_rgba(245,158,11,0.32)]',
+    border: 'border-emerald-950/10',
+    boostedShadow: 'shadow-[0_24px_52px_-16px_rgba(245,158,11,0.28)]',
     pillBg: 'bg-amber-100 text-amber-900',
   },
   ev: {
-    border: 'border-sky-900/12',
-    boostedRing: 'ring-2 ring-sky-400/85 shadow-[0_22px_50px_-14px_rgba(14,165,233,0.32)]',
+    border: 'border-emerald-950/10',
+    boostedShadow: 'shadow-[0_24px_52px_-16px_rgba(14,165,233,0.28)]',
     pillBg: 'bg-sky-100 text-sky-900',
   },
 };
@@ -358,9 +358,11 @@ export const LearningWorldsSection: React.FC<LearningWorldsSectionProps> = ({
                   rotate: index === 0 ? -0.6 : index === 2 ? 0.6 : 0,
                   transition: { type: 'spring', stiffness: 320, damping: 20 },
                 }}
-                className={`group flex flex-col overflow-hidden rounded-3xl border bg-white transition-all ${theme.border} ${
+                whileTap={{ scale: 0.99 }}
+                animate={isBoosted ? { scale: [1, 1.02, 1] } : { scale: 1 }}
+                className={`group flex flex-col overflow-hidden rounded-3xl border bg-white transition-shadow ${theme.border} ${
                   isBoosted
-                    ? theme.boostedRing
+                    ? theme.boostedShadow
                     : 'shadow-[0_14px_34px_-16px_rgba(15,36,25,0.14)] hover:shadow-[0_24px_48px_-18px_rgba(15,36,25,0.22)]'
                 }`}
               >

@@ -147,7 +147,11 @@ export const CharactersSection: React.FC<CharactersSectionProps> = ({
                 physics, battery chemistry, and living ecosystems.
               </p>
 
-              <div className="mt-4 min-h-[64px] w-full rounded-2xl bg-white/90 px-4 py-3 text-sm font-medium text-emerald-950 shadow-xs ring-1 ring-emerald-900/8">
+              <motion.div
+                layout
+                transition={{ duration: 0.2 }}
+                className="mt-4 w-full rounded-2xl bg-white/90 px-4 py-3 text-sm font-medium text-emerald-950 shadow-xs ring-1 ring-emerald-900/8"
+              >
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={riyaIdx}
@@ -159,7 +163,7 @@ export const CharactersSection: React.FC<CharactersSectionProps> = ({
                     “{RIYA_MESSAGES[riyaIdx]}”
                   </motion.p>
                 </AnimatePresence>
-              </div>
+              </motion.div>
 
               <motion.button
                 type="button"
@@ -241,7 +245,11 @@ export const CharactersSection: React.FC<CharactersSectionProps> = ({
                 cleanup crews turn waste into clean biogas and restore nature.
               </p>
 
-              <div className="mt-4 min-h-[64px] w-full rounded-2xl bg-white/90 px-4 py-3 text-sm font-medium text-amber-950 shadow-xs ring-1 ring-amber-900/10">
+              <motion.div
+                layout
+                transition={{ duration: 0.2 }}
+                className="mt-4 w-full rounded-2xl bg-white/90 px-4 py-3 text-sm font-medium text-amber-950 shadow-xs ring-1 ring-amber-900/10"
+              >
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={rootIdx}
@@ -253,7 +261,7 @@ export const CharactersSection: React.FC<CharactersSectionProps> = ({
                     “{DR_ROOT_MESSAGES[rootIdx]}”
                   </motion.p>
                 </AnimatePresence>
-              </div>
+              </motion.div>
 
               <motion.button
                 type="button"
@@ -290,6 +298,9 @@ export const CharactersSection: React.FC<CharactersSectionProps> = ({
                 'You’re an awesome planet protector!',
               ]}
             />
+            <span className="mt-2 rounded-full bg-white/95 px-3.5 py-1 text-xs font-bold text-sky-900 shadow-xs ring-1 ring-sky-900/10">
+              Tap Earth for a surprise!
+            </span>
           </div>
 
           <div className="max-w-xl text-center sm:text-left">
@@ -301,7 +312,8 @@ export const CharactersSection: React.FC<CharactersSectionProps> = ({
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
               Our cheerful home planet floats beside Riya across every adventure—blinking, waving,
-              and cheering every new climate secret you unlock. Tap Earth for a surprise greeting!
+              and cheering every new climate secret you unlock.{' '}
+              <strong className="font-bold text-sky-900">Tap Earth for a surprise greeting!</strong>
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
               <motion.button
@@ -320,7 +332,7 @@ export const CharactersSection: React.FC<CharactersSectionProps> = ({
 
         {/* Riya's 5 Authentic CliDemy Traits Ribbon (Snap-scroll on mobile, 5-up on desktop) */}
         <div className="mt-12 border-t border-emerald-900/10 pt-10">
-          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:pb-0">
+          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden touch-pan-x pt-1 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:pt-0 lg:pb-0">
             {RIYA_TRAITS.map((trait, idx) => (
               <motion.div
                 key={trait.title}
@@ -328,7 +340,7 @@ export const CharactersSection: React.FC<CharactersSectionProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
-                className="w-[78%] shrink-0 snap-start rounded-2xl bg-white/90 p-5 shadow-xs ring-1 ring-emerald-900/8 transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-sm sm:w-[46%] lg:w-auto"
+                className="w-[78%] shrink-0 snap-start rounded-2xl bg-white/90 p-5 shadow-xs ring-1 ring-emerald-900/8 transition-shadow duration-200 hover:shadow-sm lg:transition-transform lg:hover:-translate-y-0.5 sm:w-[46%] lg:w-auto"
               >
                 <div className="mb-2 flex items-center gap-2">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 font-mono text-xs font-bold text-emerald-800">

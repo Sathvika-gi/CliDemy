@@ -177,31 +177,31 @@ export const LivingEarth: React.FC<LivingEarthProps> = ({
         animate={
           isGreeting
             ? {
-                y: [0, -22, 2, -10, 0],
-                rotate: [0, -9, 9, -4, 0],
-                scale: [1, 1.09, 0.96, 1.04, 1],
-              }
+              y: [0, -22, 2, -10, 0],
+              rotate: [0, -9, 9, -4, 0],
+              scale: [1, 1.09, 0.96, 1.04, 1],
+            }
             : isHovered
               ? {
-                  y: -10,
-                  scale: 1.06,
-                  rotate: [0, -4, 4, 0],
-                }
+                y: -10,
+                scale: 1.06,
+                rotate: [0, -4, 4, 0],
+              }
               : {
-                  y: [0, -9, 0],
-                  scaleX: [1, 1.018, 1],
-                  scaleY: [1, 0.985, 1],
-                }
+                y: [0, -9, 0],
+                scaleX: [1, 1.018, 1],
+                scaleY: [1, 0.985, 1],
+              }
         }
         transition={
           isGreeting
             ? { duration: 0.95, ease: 'easeInOut' }
             : isHovered
               ? {
-                  y: { type: 'spring', stiffness: 320, damping: 16 },
-                  scale: { type: 'spring', stiffness: 320, damping: 16 },
-                  rotate: { duration: 0.52, ease: 'easeInOut' },
-                }
+                y: { type: 'spring', stiffness: 320, damping: 16 },
+                scale: { type: 'spring', stiffness: 320, damping: 16 },
+                rotate: { duration: 0.52, ease: 'easeInOut' },
+              }
               : { duration: 3.8, repeat: Infinity, ease: 'easeInOut' }
         }
         whileTap={{ scale: 0.93 }}
@@ -315,7 +315,7 @@ export const LivingEarth: React.FC<LivingEarthProps> = ({
 
           {/* Tiny Dangling Cute 3D Feet */}
           <motion.g
-            style={{ transformOrigin: '116px 218px' }}
+            style={{ transformOrigin: '121px 206px' }}
             animate={
               isGreeting || pose === 'celebrating'
                 ? { rotate: [-12, 16, -10, 14, 0] }
@@ -328,7 +328,7 @@ export const LivingEarth: React.FC<LivingEarthProps> = ({
             }}
           >
             <path
-              d="M119 214 C117 224 113 230 110 234"
+              d="M121 206 L119 214 C117 224 113 230 110 234"
               stroke="#0284C7"
               strokeWidth="9"
               strokeLinecap="round"
@@ -345,7 +345,7 @@ export const LivingEarth: React.FC<LivingEarthProps> = ({
           </motion.g>
 
           <motion.g
-            style={{ transformOrigin: '164px 218px' }}
+            style={{ transformOrigin: '159px 206px' }}
             animate={
               isGreeting || pose === 'celebrating'
                 ? { rotate: [12, -16, 10, -14, 0] }
@@ -359,7 +359,7 @@ export const LivingEarth: React.FC<LivingEarthProps> = ({
             }}
           >
             <path
-              d="M161 214 C163 224 167 230 170 234"
+              d="M159 206 L161 214 C163 224 167 230 170 234"
               stroke="#0284C7"
               strokeWidth="9"
               strokeLinecap="round"
@@ -377,7 +377,7 @@ export const LivingEarth: React.FC<LivingEarthProps> = ({
 
           {/* Left Little Arm (gentle cheer / balance wave) */}
           <motion.g
-            style={{ transformOrigin: '58px 144px' }}
+            style={{ transformOrigin: '72px 144px' }}
             animate={
               isGreeting || isHovered || pose === 'cheering' || pose === 'celebrating'
                 ? { rotate: [0, -28, 8, -24, 0] }
@@ -390,7 +390,7 @@ export const LivingEarth: React.FC<LivingEarthProps> = ({
             }}
           >
             <path
-              d="M58 144 C41 138 30 124 27 110"
+              d="M72 144 L58 144 C41 138 30 124 27 110"
               stroke={`url(#${uid}-limb)`}
               strokeWidth="12"
               strokeLinecap="round"
@@ -402,7 +402,7 @@ export const LivingEarth: React.FC<LivingEarthProps> = ({
 
           {/* Right Waving Hand (friendly signature wave!) */}
           <motion.g
-            style={{ transformOrigin: '222px 140px' }}
+            style={{ transformOrigin: '208px 140px' }}
             animate={
               isGreeting || isHovered
                 ? { rotate: [-6, -34, 12, -32, 10, -6] }
@@ -417,7 +417,7 @@ export const LivingEarth: React.FC<LivingEarthProps> = ({
             }}
           >
             <path
-              d="M222 140 C240 132 252 114 254 96"
+              d="M208 140 L222 140 C240 132 252 114 254 96"
               stroke={`url(#${uid}-limb)`}
               strokeWidth="12"
               strokeLinecap="round"

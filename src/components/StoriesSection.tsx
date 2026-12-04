@@ -9,12 +9,6 @@ interface StoriesSectionProps {
   onJumpToQuiz: () => void;
 }
 
-const WORLD_ACCENT_BAR: Record<WorldId, string> = {
-  microbes: 'bg-emerald-500',
-  solar: 'bg-amber-400',
-  ev: 'bg-sky-500',
-};
-
 const FILTER_TABS: { id: WorldId | 'all'; label: string }[] = [
   { id: 'all', label: 'All Shorts' },
   { id: 'microbes', label: 'Microbes Forest' },
@@ -81,18 +75,18 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
     <section id="stories" className="relative bg-[#F8FBFF] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Authentic www.clidemy.com Shorts Universe Header */}
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:items-end md:text-left">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-xl"
+            className="mx-auto max-w-xl md:mx-0"
           >
-            <p className="inline-flex items-center gap-2 rounded-full bg-sky-100/80 px-3.5 py-1 text-xs font-bold tracking-wide text-sky-900">
+            <p className="inline-flex items-center justify-center gap-2 rounded-full bg-sky-100/80 px-3.5 py-1.5 text-center text-xs font-bold tracking-wide text-sky-900 md:justify-start md:text-left">
               60 Seconds or Less · Bite-Sized Climate Revelations
             </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#0F2419] sm:text-4xl">
+            <h2 className="mt-2.5 font-display text-3xl font-extrabold tracking-tight text-[#0F2419] sm:text-4xl">
               Shorts Universe
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -105,7 +99,7 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
           <div
             role="tablist"
             aria-label="Filter Shorts by theme"
-            className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-slate-100 p-1.5"
+            className="flex flex-wrap items-center justify-center gap-1.5 rounded-2xl bg-slate-100 p-1.5 md:justify-start"
           >
             {FILTER_TABS.map((tab) => {
               const active = selectedWorldFilter === tab.id;
@@ -137,10 +131,10 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
           </div>
         </div>
 
-        {/* Shorts Cards Grid (Vertical-leaning playful video cards) */}
+        {/* Shorts Cards Grid (2-column vertical cards on mobile, 4-column on desktop) */}
         <motion.div
           layout
-          className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-8 grid grid-cols-2 gap-3.5 sm:mt-10 sm:gap-6 lg:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
             {filteredShorts.map((short, idx) => (
@@ -162,8 +156,7 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                 whileTap={{ scale: 0.97 }}
                 className="group flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-slate-200/85 bg-white text-left shadow-[0_10px_28px_-16px_rgba(15,36,25,0.12)] transition-shadow hover:shadow-[0_20px_40px_-16px_rgba(15,36,25,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
               >
-                <div className={`h-1.5 w-full ${WORLD_ACCENT_BAR[short.worldId]}`} />
-                {/* Thumbnail with Hover Zoom & Gently Pulsing Play Button */}
+                {/* Thumbnail with Hover Zoom */}
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-emerald-900">
                   <img
                     src={short.thumbnail}
@@ -175,25 +168,14 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
 
-                  {/* Gently Pulsing Play Button */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <motion.div
-                      animate={{ scale: [1, 1.08, 1] }}
-                      transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-                      className="flex h-13 w-13 items-center justify-center rounded-full bg-white/94 text-emerald-700 shadow-[0_10px_25px_rgba(0,0,0,0.32)] transition-transform duration-200 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-white"
-                    >
-                      <Play className="ml-0.5 h-5 w-5 fill-current" />
-                    </motion.div>
-                  </div>
-
                   {/* Clean Overlay Title & Unboxed Metadata */}
-                  <div className="absolute inset-x-0 bottom-0 p-4">
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-200">
+                  <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+                    <div className="flex flex-wrap items-center gap-1 text-[10px] font-semibold text-emerald-200 sm:gap-1.5 sm:text-[11px]">
                       <span>{short.characters}</span>
                       <span aria-hidden="true">·</span>
                       <span>{short.duration}</span>
                     </div>
-                    <h3 className="mt-1 font-display text-base font-bold leading-snug text-white">
+                    <h3 className="mt-0.5 font-display text-sm font-bold leading-snug text-white sm:mt-1 sm:text-base">
                       {short.title}
                     </h3>
                   </div>

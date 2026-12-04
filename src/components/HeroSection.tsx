@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, Play, Smile } from 'lucide-react';
 import { ASSETS, RIYA_MESSAGES } from '../data/clidemyData';
@@ -37,6 +37,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [riyaBouncing, setRiyaBouncing] = useState(false);
   const [meadowLoaded, setMeadowLoaded] = useState(true);
   const [riyaLoaded, setRiyaLoaded] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const handleRiyaClick = () => {
     setRiyaBouncing(true);
@@ -171,7 +180,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       >
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Playful Staggered Headline & Spring CTAs */}
-          <div className="lg:col-span-6">
+          <div className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -215,7 +224,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.46, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
             >
               <motion.button
                 type="button"
@@ -248,7 +257,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.62 }}
-              className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-xs font-semibold text-emerald-950/80 sm:text-sm"
+              className="mt-7 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 text-xs font-semibold text-emerald-950/80 sm:text-sm lg:justify-start"
             >
               <span className="rounded-full bg-white/75 px-3 py-1 ring-1 ring-emerald-900/10">
                 Ages 6–12 · Kid-Safe &amp; Ad-Free
@@ -267,14 +276,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* Right Column: Living Planet Earth + Riya Storybook Companions */}
-          <div className="relative flex flex-col items-center justify-center pt-6 lg:col-span-6 lg:pt-2">
-            <div className="relative flex w-full max-w-[540px] items-end justify-center gap-3 sm:gap-5">
+          <div className="relative flex flex-col items-center justify-center pt-4 lg:col-span-6 lg:pt-2">
+            <div className="relative mx-auto flex w-full max-w-[340px] items-end justify-center gap-3 sm:max-w-[540px] sm:gap-5">
               {/* Riya Character Portrait — Cardless Storybook Arch & Interactive */}
               <motion.div
                 initial={{ opacity: 0, y: 28, scale: 0.92 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ type: 'spring', stiffness: 200, damping: 20, delay: 0.25 }}
-                className="relative z-10 flex w-[43%] max-w-[224px] shrink-0 flex-col items-center"
+                className="relative z-10 flex w-[156px] shrink-0 flex-col items-center sm:w-[224px]"
               >
                 {/* Riya Speech Bubble on Click */}
                 <AnimatePresence mode="wait">
@@ -326,7 +335,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     </div>
                   )}
                 </motion.button>
-                <span className="-mt-4 -translate-x-3 relative z-20 w-[86%] max-w-[205px] rounded-full bg-white/95 px-5 py-2 text-center text-xs font-bold text-emerald-900 shadow-md ring-1 ring-emerald-900/10 sm:text-sm">
+                <span className="-mt-4 relative z-20 w-[92%] max-w-[205px] rounded-full bg-white/95 px-3.5 py-1.5 text-center text-[11px] font-bold text-emerald-900 shadow-md ring-1 ring-emerald-900/10 sm:-translate-x-3 sm:px-5 sm:py-2 sm:text-sm">
                   Riya · Tap to say hi!
                 </span>
               </motion.div>
@@ -336,15 +345,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 initial={{ opacity: 0, scale: 0.75, y: 24 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ type: 'spring', stiffness: 190, damping: 18, delay: 0.42 }}
-                className="relative z-20 -ml-4 mb-4 flex flex-col items-center sm:-ml-2 sm:mb-6"
+                className="relative z-20 mb-2 flex shrink-0 flex-col items-center sm:-ml-2 sm:mb-6"
               >
                 <LivingEarth
-                  size="hero"
+                  size={isMobile ? 'md' : 'hero'}
                   pose="welcome"
                   autoSpeak={true}
                   bubblePosition="top"
                 />
-                <span className="mt-1 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold text-sky-900 shadow-sm backdrop-blur-xs">
+                <span className="mt-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-sky-900 shadow-sm backdrop-blur-xs sm:text-xs">
                   Click Living Earth!
                 </span>
               </motion.div>

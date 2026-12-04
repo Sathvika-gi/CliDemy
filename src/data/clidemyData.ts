@@ -428,8 +428,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: 'q1',
     world: 'Solar City',
     question: 'What gives solar panels their power?',
-    options: ['Sunlight', 'Ice cream', 'Snowballs', 'Sand'],
-    correctIndex: 0,
+    options: ['Ice cream', 'Snowballs', 'Sunlight', 'Sand'],
+    correctIndex: 2,
     explanation:
       'Yay! Solar panels catch bright sunlight to turn on lights and fans in our homes and schools.',
   },
@@ -438,12 +438,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     world: 'EV Street',
     question: 'Why are electric cars good for our air?',
     options: [
-      'They make no dirty smoke',
       'They blow giant soap bubbles',
+      'They make no dirty smoke',
       'They run on orange juice',
       'They fly into the clouds',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation:
       'That’s right! Electric cars use batteries instead of petrol, so the air stays clean and fresh.',
   },
@@ -452,12 +452,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     world: 'Microbes Forest',
     question: 'What can tiny nature helpers turn a banana peel into?',
     options: [
-      'Healthy soil for plants',
       'A shiny toy truck',
       'A pair of socks',
       'A wooden chair',
+      'Healthy soil for plants',
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     explanation:
       'Awesome! Friendly tiny microbes turn fruit peels into rich soil that helps flowers and trees grow.',
   },
